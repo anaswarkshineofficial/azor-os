@@ -1,0 +1,633 @@
+/* ===========================================================
+   AZOR OS TERMINAL
+   VERSION 1.0
+=========================================================== */
+
+:root {
+  --terminal-green: #39ff14;
+  --terminal-green-soft: rgba(57, 255, 20, 0.55);
+  --terminal-green-dim: rgba(57, 255, 20, 0.16);
+
+  --terminal-cyan: #00d9ff;
+  --terminal-white: #f5f5f5;
+
+  --terminal-bg: #000000;
+}
+
+/* ===========================================================
+   BASE
+=========================================================== */
+
+.terminal {
+  width: 100%;
+  min-height: 100vh;
+
+  box-sizing: border-box;
+
+  padding: 32px 38px;
+
+  background: var(--terminal-bg);
+  color: var(--terminal-green);
+
+  font-family:
+    var(--font-terminal),
+    "Cascadia Mono",
+    "Consolas",
+    "Courier New",
+    monospace;
+
+  font-size: 17px;
+  font-weight: 400;
+
+  line-height: 1.55;
+  letter-spacing: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  position: relative;
+
+  user-select: text;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===========================================================
+   CRT SCANLINES
+=========================================================== */
+
+.terminal::before {
+  content: "";
+
+  position: fixed;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 50;
+
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+
+  opacity: 0.35;
+}
+
+/* ===========================================================
+   SUBTLE SCREEN VIGNETTE
+=========================================================== */
+
+.terminal::after {
+  content: "";
+
+  position: fixed;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 49;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 55%,
+      rgba(0, 0, 0, 0.28) 100%
+    );
+}
+
+/* ===========================================================
+   COLORS
+=========================================================== */
+
+.green {
+  color: var(--terminal-green);
+
+  text-shadow:
+    0 0 3px rgba(57, 255, 20, 0.55),
+    0 0 8px rgba(57, 255, 20, 0.16);
+}
+
+.cyan {
+  color: var(--terminal-cyan);
+
+  text-shadow:
+    0 0 3px rgba(0, 217, 255, 0.5),
+    0 0 8px rgba(0, 217, 255, 0.14);
+}
+
+.white {
+  color: var(--terminal-white);
+}
+
+.red {
+  color: #ff5555;
+}
+
+/* ===========================================================
+   TERMINAL HEADER
+=========================================================== */
+
+.terminal-header {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 2px;
+
+  margin-bottom: 26px;
+}
+
+.terminal-title {
+  font-size: 18px;
+
+  font-weight: 500;
+}
+
+.terminal-copyright {
+  color: rgba(57, 255, 20, 0.62);
+
+  font-size: 15px;
+}
+
+.terminal-info {
+  color: rgba(57, 255, 20, 0.72);
+
+  font-size: 15px;
+
+  margin-top: 8px;
+}
+
+/* ===========================================================
+   TERMINAL HISTORY
+=========================================================== */
+
+.terminal-history {
+  width: 100%;
+
+  margin-bottom: 4px;
+}
+
+.terminal-line {
+  white-space: pre-wrap;
+
+  overflow-wrap: anywhere;
+
+  min-height: 1.55em;
+}
+
+/* ===========================================================
+   PROMPT
+=========================================================== */
+
+.prompt {
+  display: flex;
+
+  align-items: center;
+
+  width: 100%;
+
+  min-height: 28px;
+
+  margin-top: 6px;
+
+  gap: 0;
+
+  white-space: nowrap;
+}
+
+/* ===========================================================
+   INPUT
+=========================================================== */
+
+.terminal-input {
+  display: flex;
+
+  align-items: center;
+
+  position: relative;
+
+  flex: 1;
+
+  min-width: 0;
+
+  margin-left: 8px;
+}
+
+.terminal-input-text {
+  white-space: pre;
+
+  overflow: hidden;
+
+  text-overflow: clip;
+}
+
+.hidden-input {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 1px;
+  height: 1px;
+
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+/* ===========================================================
+   CURSOR
+=========================================================== */
+
+.cursor {
+  display: inline-block;
+
+  flex-shrink: 0;
+
+  width: 8px;
+  height: 18px;
+
+  margin-left: 3px;
+
+  background: var(--terminal-green);
+
+  box-shadow:
+    0 0 5px var(--terminal-green),
+    0 0 10px rgba(57, 255, 20, 0.45);
+
+  animation:
+    cursor-blink 1.2s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ===========================================================
+   COMMAND OUTPUT ANIMATION
+=========================================================== */
+
+.fade {
+  animation:
+    line-enter 0.16s ease-out;
+}
+
+@keyframes line-enter {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(2px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+}
+
+/* ===========================================================
+   DIRECTORY LISTING
+=========================================================== */
+
+.directory-line {
+  display: flex;
+
+  align-items: center;
+
+  min-height: 1.55em;
+
+  white-space: pre;
+}
+
+.permissions {
+  color: rgba(57, 255, 20, 0.7);
+
+  margin-right: 4px;
+}
+
+.directory-name {
+  color: var(--terminal-cyan);
+
+  text-shadow:
+    0 0 3px rgba(0, 217, 255, 0.45);
+}
+
+/* ===========================================================
+   BOOT SCREEN
+=========================================================== */
+
+.boot-screen {
+  opacity: 1;
+
+  transform:
+    scale(1);
+
+  filter:
+    brightness(1);
+
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease,
+    filter 0.65s ease;
+}
+
+.boot-fade-out {
+  opacity: 0;
+
+  transform:
+    scale(1.012);
+
+  filter:
+    brightness(1.35);
+}
+
+/* ===========================================================
+   BOOT SUBTITLE
+=========================================================== */
+
+.boot-subtitle {
+  margin-top: 3px;
+
+  margin-bottom: 26px;
+
+  color: rgba(57, 255, 20, 0.45);
+
+  font-size: 14px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1px;
+}
+
+/* ===========================================================
+   BOOT LOG
+=========================================================== */
+
+.boot-log {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.boot-line {
+  display: flex;
+
+  gap: 10px;
+
+  animation:
+    boot-line-enter 0.18s ease-out;
+}
+
+.boot-prefix {
+  color: rgba(57, 255, 20, 0.38);
+
+  min-width: 28px;
+}
+
+@keyframes boot-line-enter {
+  from {
+    opacity: 0;
+
+    transform:
+      translateX(-4px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateX(0);
+  }
+}
+
+/* ===========================================================
+   SINGLE BOOT PROGRESS BAR
+=========================================================== */
+
+.boot-progress {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: 24px;
+}
+
+.boot-bar {
+  width: 360px;
+
+  height: 8px;
+
+  background: #061006;
+
+  border: 1px solid rgba(57, 255, 20, 0.65);
+
+  box-shadow:
+    0 0 5px rgba(57, 255, 20, 0.18);
+
+  overflow: hidden;
+}
+
+.boot-bar-fill {
+  height: 100%;
+
+  background: var(--terminal-green);
+
+  box-shadow:
+    0 0 7px var(--terminal-green);
+
+  transition:
+    width 0.08s linear;
+}
+
+.boot-percent {
+  min-width: 42px;
+
+  font-size: 15px;
+}
+
+/* ===========================================================
+   BOOT COMPLETE
+=========================================================== */
+
+.boot-ready {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 18px;
+
+  color: rgba(57, 255, 20, 0.85);
+
+  font-size: 15px;
+
+  animation:
+    boot-ready-enter 0.3s ease-out;
+}
+
+.boot-ready-separator {
+  color: rgba(57, 255, 20, 0.35);
+}
+
+@keyframes boot-ready-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===========================================================
+   TERMINAL ENTRY
+=========================================================== */
+
+.terminal-enter {
+  animation:
+    terminal-enter 0.5s ease-out;
+}
+
+@keyframes terminal-enter {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+}
+
+/* ===========================================================
+   SCROLLBAR
+=========================================================== */
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(57, 255, 20, 0.55);
+
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--terminal-green);
+}
+
+/* ===========================================================
+   SELECTION
+=========================================================== */
+
+::selection {
+  background: var(--terminal-green);
+
+  color: #000;
+}
+
+/* ===========================================================
+   MOBILE
+=========================================================== */
+
+@media (max-width: 768px) {
+  .terminal {
+    padding: 24px 20px;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+  }
+
+  .terminal-copyright,
+  .terminal-info,
+  .boot-percent {
+    font-size: 13px;
+  }
+
+  .boot-bar {
+    width: min(360px, 65vw);
+  }
+
+  .cursor {
+    width: 7px;
+
+    height: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .terminal {
+    padding: 18px 14px;
+
+    font-size: 13px;
+  }
+
+  .terminal-header {
+    margin-bottom: 20px;
+  }
+
+  .terminal-title {
+    font-size: 15px;
+  }
+
+  .terminal-copyright,
+  .terminal-info {
+    font-size: 11px;
+  }
+
+  .prompt {
+    font-size: 13px;
+  }
+
+  .terminal-input {
+    margin-left: 6px;
+  }
+
+  .boot-progress {
+    gap: 8px;
+  }
+
+  .boot-bar {
+    width: 210px;
+
+    height: 7px;
+  }
+
+  .boot-ready {
+    flex-wrap: wrap;
+  }
+}
