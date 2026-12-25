@@ -1,3 +1,4 @@
+
 export const commandHelp = [
   "",
   "AZOR OS  /  COMMAND REFERENCE",
@@ -51,6 +52,7 @@ export const portfolioCommands: Record<string, string[]> = {
     "Status              ONLINE",
     "",
   ],
+
   about: [
     "",
     "AZOR OS  /  ABOUT",
@@ -68,6 +70,7 @@ export const portfolioCommands: Record<string, string[]> = {
     "Location            Kerala, India",
     "",
   ],
+
   skills: [
     "",
     "AZOR OS  /  TECHNICAL SKILLS",
@@ -88,6 +91,7 @@ export const portfolioCommands: Record<string, string[]> = {
     "  Linux                  █████████████████    85%",
     "",
   ],
+
   projects: [
     "",
     "AZOR OS  /  PROJECTS",
@@ -106,17 +110,19 @@ export const portfolioCommands: Record<string, string[]> = {
     "     Python / Discord.py / Server Automation",
     "",
   ],
+
   social: [
     "",
     "AZOR OS  /  SOCIAL",
     "────────────────────────────────────────────────────────",
     "",
-    "GitHub",
-    "LinkedIn            linkedin.com/in/anaswar-k-shine-41714b409/",
-    "Instagram           @azoraeu",
-    "Medium              @",
+    "GitHub              https://github.com/anaswarkshineofficial",
+    "LinkedIn            https://www.linkedin.com/in/anaswarkshine/",
+    "Instagram           https://www.instagram.com/azoraeu/",
+    "Medium              https://medium.com/@anaswarkshine",
     "",
   ],
+
   contact: [
     "",
     "AZOR OS  /  CONTACT",
