@@ -7,7 +7,7 @@ interface BootProps {
 }
 
 const steps = [
-  "Booting AzorOS v1.0...",
+  "Booting AzorOS v1.1...",
   "Checking system integrity...",
   "Loading Kernel...",
   "Initializing Modules...",
@@ -89,7 +89,7 @@ export default function Boot({ onComplete }: BootProps) {
       }`}
     >
       <div className="green terminal-title">
-        AzorOS [Version 1.0.0]
+        AzorOS [Version 1.1.0]
       </div>
 
       <div className="boot-subtitle">
