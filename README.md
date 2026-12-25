@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
 
-First, run the development server:
+# AZOR OS
+
+**Beyond Vulnerabilities. Into Security.**
+
+AZOR OS is an interactive, terminal-inspired cybersecurity portfolio built to provide a unique way to explore my profile, technical skills, projects, and professional background.
+
+## Overview
+
+AZOR OS recreates a Linux-style terminal experience inside a web browser. Visitors can interact with the interface using commands to explore portfolio information.
+
+## Features
+
+- Interactive terminal interface.
+- Linux-inspired command experience.
+- Virtual filesystem navigation.
+- Directory navigation using `cd`.
+- File and directory listing using `ls`.
+- File reading using `cat`.
+- Current directory display using `pwd`.
+- Command history with keyboard navigation.
+- Tab command completion.
+- System information using `neofetch`.
+- Date and time using `date`.
+- Text output using `echo`.
+- Terminal boot sequence with a loading bar.
+- CRT scanline effects and terminal animations.
+- Responsive interface.
+
+## Available Commands
+
+| Command | Description |
+|---|---|
+| `help` | Display available commands |
+| `whoami` | Display user information |
+| `about` | About me |
+| `skills` | View technical skills |
+| `projects` | Explore projects |
+| `social` | View social profiles |
+| `contact` | Contact information |
+| `ls` | List files and directories |
+| `cd` | Change directory |
+| `pwd` | Show current directory |
+| `cat` | Read a file |
+| `clear` | Clear terminal screen |
+| `history` | Display command history |
+| `date` | Display current date and time |
+| `echo` | Print text |
+| `neofetch` | Display system information |
+
+## Technology Stack
+
+- Next.js
+- React
+- TypeScript
+- CSS
+- Git
+- GitHub
+- Vercel
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/anaswarkshineofficial/azor-os.git
+```
+
+Navigate into the project:
+
+```bash
+cd azor-os
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
+AZOR OS is deployed using Vercel.
 
-To learn more about Next.js, take a look at the following resources:
+**Live Website:** https://azor-os.vercel.app
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**GitHub Repository:** https://github.com/anaswarkshineofficial/azor-os
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Status
 
-## Deploy on Vercel
+**Version:** 1.1
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Status:** Under Development
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Author
+
+**Anaswar K Shine**
+
+Cybersecurity Enthusiast | Security Researcher | Developer
+
